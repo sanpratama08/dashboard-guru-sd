@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sdit-nurussiroj-v6';
+const CACHE_NAME = 'sdit-nurussiroj-v7';
 
 const ASSETS_TO_CACHE = [  
   './',
@@ -19,7 +19,9 @@ const ASSETS_TO_CACHE = [
   './js/tabungan.js',
   './js/tarik-data.js',
   './js/ui.js',
-  './js/config.js'
+  './js/config.js',
+  './assets/icon-192.png',
+  './assets/icon-512.png'
 ];
 
 // Install: simpan semua file ke cache browser
