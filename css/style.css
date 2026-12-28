@@ -1,0 +1,106 @@
+/* Custom Scrollbar untuk tampilan modern */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Scrollbar khusus sidebar gelap */
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+/* Animasi transisi halus */
+.fade-in {
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gaya menu sidebar aktif */
+.nav-item.active {
+  background-color: #064e3b; /* emerald-900 */
+  color: #ffffff;
+  border-left: 3px solid #fbbf24; /* amber-400 */
+}
+
+.nav-item.active svg {
+  color: #ffffff;
+}
+
+/* =========================================
+   Animasi Ringan UI (GPU-Accelerated)
+   ========================================= */
+
+/* 1. Transisi halus saat pindah menu */
+@keyframes pageFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-in {
+  animation: pageFadeSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 2. Progress bar mengisi dari 0% (Statistik) */
+@keyframes growBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-bar-fill {
+  transform-origin: left center;
+  animation: growBar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 3. Toast notifikasi meluncur naik */
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast-in {
+  animation: toastSlideUp 0.25s ease-out both;
+}

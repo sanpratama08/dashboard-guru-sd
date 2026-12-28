@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Guru — SDIT NURUSSIROJ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0f2e24" />
+
+<style>
+  /* Background area konten utama agar kartu putih lebih menonjol */
+  body,
+  main,
+  #mainContent,
+  .main-content {
+    background-color: #f1f5f9 !important; /* bg-slate-100 — ganti ke #f4f7f5 jika ingin nuansa hijau sage tipis */
+  }
+
+  /* Beri batas & bayangan lembut pada semua kartu putih di tiap fitur */
+  main .bg-white {
+    border-color: #e2e8f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+
+  /* Efek hover halus khusus kartu ringkasan & tombol akses cepat */
+  .stat-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 46, 36, 0.08);
+  }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <div class="flex h-screen overflow-hidden relative">
+    <!-- Overlay gelap khusus mobile saat sidebar terbuka -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-slate-950/50 z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar Kiri (Brand Hijau Tua SDIT NURUSSIROJ) -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-60 bg-[#0f2e24] text-emerald-100/80 border-r border-emerald-950 flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 ease-in-out">
+      <!-- Brand Header -->
+      <div class="h-14 px-4 flex items-center justify-between border-b border-emerald-900/80 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="logo.jpg" alt="Logo SDIT NURUSSIROJ" class="w-8 h-8 rounded-lg object-cover border border-amber-400/50 bg-black shrink-0" />
+          <div class="leading-tight min-w-0">
+            <div class="text-white font-bold text-xs tracking-wide truncate">SDIT NURUSSIROJ</div>
+            <div class="text-[10px] text-emerald-300/80 truncate">Portal Wali Kelas</div>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="lg:hidden p-1 rounded-lg text-emerald-300 hover:text-white hover:bg-emerald-900">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Menu Navigasi (Dipadatkan agar semua terlihat tanpa scroll) -->
+      <nav class="flex-1 overflow-y-auto px-2.5 py-2 space-y-0.5 text-[13px]">
+        <div class="px-2.5 pt-1.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-400/60">Utama</div>
+        <button data-page="beranda" class="nav-item active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V19.5A1.5 1.5 0 006.75 21h10.5a1.5 1.5 0 001.5-1.5V9.75"/></svg>
+          <span>Beranda</span>
+        </button>
+
+        <button data-page="profil" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z"/></svg>
+          <span>Profil Guru</span>
+        </button>
+
+        <div class="px-2.5 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-400/60">Akademik</div>
+        <button data-page="nilai" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+          <span>Data &amp; Nilai Siswa</span>
+        </button>
+
+        <button data-page="absensi" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Absensi Siswa</span>
+        </button>
+
+        <button data-page="jadwal" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+          <span>Jadwal Pelajaran</span>
+        </button>
+
+        <button data-page="hafalan" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Hafalan &amp; Ujian Bab</span>
+        </button>
+
+        <div class="px-2.5 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-400/60">Keuangan &amp; Data</div>
+        <button data-page="tabungan" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Tabungan Siswa</span>
+        </button>
+
+        <button data-page="statistik" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+          <span>Statistik Pencapaian</span>
+        </button>
+
+        <button data-page="tarik-data" class="nav-item w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+          <span>Tarik Data / Arsip</span>
+        </button>
+      </nav>
+
+      <!-- Profil Mini Guru & Logout -->
+      <div class="p-2.5 border-t border-emerald-900/80 space-y-1 shrink-0">
+        <button id="sidebarProfileBtn" class="w-full flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-emerald-900/70 transition text-left">
+          <img id="sidebarAvatar" src="" alt="Foto Guru" class="w-8 h-8 rounded-full object-cover border border-emerald-700 bg-emerald-700 shrink-0" />
+          <div class="min-w-0 leading-tight">
+            <div id="sidebarTeacherName" class="text-xs font-semibold text-white truncate">Wali Kelas</div>
+            <div id="sidebarTeacherClass" class="text-[10px] text-emerald-300/80 truncate">Kelas 1</div>
+          </div>
+        </button>
+
+        <button id="btnLogout" class="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-red-300 hover:bg-red-500/15 hover:text-red-200 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+      <!-- Header Tipis Khusus HP/Tablet -->
+      <header class="lg:hidden h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="openSidebarBtn" class="p-1.5 -ml-1.5 rounded-lg text-slate-600 hover:bg-slate-100 shrink-0" aria-label="Buka Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <span class="font-bold text-slate-900 text-sm truncate">SDIT NURUSSIROJ</span>
+        </div>
+        <span id="mobilePageTitle" class="text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-md shrink-0">Beranda</span>
+      </header>
+
+      <!-- Konten Dinamis -->
+      <main id="mainContent" class="flex-1 overflow-y-auto p-4 sm:p-6">
+        <!-- Dirender oleh js/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/profil.js"></script>
+  <script src="js/nilai.js"></script>
+  <script src="js/absensi.js"></script>
+  <script src="js/jadwal.js"></script>
+  <script src="js/tabungan.js"></script>
+  <script src="js/hafalan.js"></script>
+  <script src="js/statistik.js"></script>
+  <script src="js/tarik-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('./service-worker.js')
+        .then(() => console.log('PWA Service Worker aktif'))
+        .catch((err) => console.error('Gagal daftar Service Worker:', err));
+    });
+  }
+</script>
+</body>
+</html>

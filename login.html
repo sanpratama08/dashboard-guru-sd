@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Dashboard Guru SDIT NURUSSIROJ</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Animasi ringan GPU (transform & opacity) */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-entrance {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .animate-shake {
+      animation: shakeError 0.35s ease-in-out;
+    }
+
+    .animate-ring-spin {
+      animation: spinRing 0.9s linear infinite;
+    }
+  </style>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f2e24" />
+</head>
+<body class="min-h-screen bg-slate-100 flex items-start md:items-center justify-center p-4 py-8 relative overflow-y-auto overflow-x-hidden">
+
+  <!-- Aksen gelombang SVG halus (tema emerald & emas) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <!-- Gelombang sudut kanan atas -->
+    <svg class="absolute -top-16 -right-16 w-[420px] sm:w-[560px] opacity-20" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M500 0H120C140 110 210 180 310 210C410 240 460 310 500 420V0Z" fill="#0f2e24"/>
+      <path d="M500 0H210C220 90 275 145 355 170C435 195 470 250 500 330V0Z" fill="#10b981"/>
+    </svg>
+
+    <!-- Gelombang bawah memanjang -->
+    <svg class="absolute bottom-0 left-0 w-full h-40 sm:h-52" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 120C240 200 480 40 720 110C960 180 1200 70 1440 130V220H0V120Z" fill="#0f2e24" fill-opacity="0.08"/>
+      <path d="M0 155C300 90 600 210 900 140C1150 85 1300 165 1440 145V220H0V155Z" fill="#0f2e24" fill-opacity="0.14"/>
+      <path d="M0 185C360 150 720 215 1080 170C1260 148 1380 175 1440 180V220H0V185Z" fill="#d97706" fill-opacity="0.10"/>
+    </svg>
+  </div>
+  
+ <!-- Aksen cahaya halus di background (statis, sangat ringan) -->
+<div class="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.18),_transparent_45%),radial-gradient(circle_at_bottom_right,_rgba(251,191,36,0.10),_transparent_40%)]"></div>
+
+  <!-- Kartu Login Utama -->
+  <div class="relative z-10 w-full max-w-4xl bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-2 animate-entrance">
+  
+    <!-- Panel Kiri: Branding Sekolah -->
+    <div class="bg-[#0f2e24] text-white p-7 sm:p-10 flex flex-col justify-center gap-6 border-b md:border-b-0 md:border-r border-emerald-900/60">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <img
+            id="loginLogo"
+            src="logo.jpg"
+            alt="Logo Sekolah"
+            class="w-12 h-12 rounded-xl object-cover bg-white p-0.5 border border-amber-400/50 shadow-md"
+            onerror="this.style.display='none'"
+          />
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Sistem Informasi Akademik</div>
+            <div id="loginSchoolName" class="text-lg font-bold leading-tight">SDIT NURUSSIROJ</div>
+          </div>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight pt-2">
+          Portal Wali Kelas
+        </h1>
+        <p id="loginSchoolDesc" class="text-sm text-emerald-100/80 leading-relaxed">
+          Sistem administrasi kelas SDIT NURUSSIROJ.
+        </p>
+      </div>
+    </div>
+
+    <!-- Panel Kanan: Form Login -->
+    <div id="loginPanel" class="p-7 sm:p-10 flex flex-col justify-center bg-white">
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">Selamat Datang</h2>
+        <p class="text-sm text-slate-500 mt-1">Silakan masuk menggunakan akun wali kelas Anda.</p>
+      </div>
+
+      <!-- Kotak Error -->
+      <div
+        id="loginError"
+        class="hidden mb-4 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"
+      ></div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email Guru</label>
+          <input
+            type="email"
+            id="email"
+            required
+            autocomplete="email"
+            placeholder="Masukkan email guru"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition duration-200"
+          />
+        </div>
+
+        <div>
+          <label for="password" class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+          <div class="relative">
+            <input
+              type="password"
+              id="password"
+              required
+              autocomplete="current-password"
+              placeholder="Masukkan password"
+              class="w-full px-4 py-3 pr-16 rounded-xl border border-slate-300 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition duration-200"
+            />
+            <button
+              type="button"
+              id="togglePasswordBtn"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-emerald-700 px-2 py-1 transition"
+            >
+              Lihat
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          id="submitBtn"
+          class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 hover:-translate-y-0.5 active:scale-[0.98] text-white text-sm font-bold shadow-lg shadow-emerald-700/20 transition duration-200"
+        >
+          Masuk ke Dashboard
+        </button>
+      </form>
+
+      <div class="mt-6 text-center text-[11px] text-slate-400">
+        &copy; 2026 SDIT NURUSSIROJ &bull; Mode Offline Aktif
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay Loading Logo Spin -->
+  <div
+    id="loginLoader"
+    class="hidden fixed inset-0 z-50 bg-[#0f2e24]/90 backdrop-blur-sm flex flex-col items-center justify-center gap-4"
+  >
+    <div class="relative flex items-center justify-center w-24 h-24">
+      <!-- Cincin putar hijau-emas -->
+      <div class="absolute inset-0 rounded-full border-4 border-emerald-800/70 border-t-amber-400 border-r-emerald-400 animate-ring-spin"></div>
+      <!-- Logo tetap tegak di tengah -->
+      <img
+        src="logo.jpg"
+        alt="Logo SDIT NURUSSIROJ"
+        class="w-16 h-16 rounded-full object-cover bg-white p-0.5 shadow-lg"
+        onerror="this.style.display='none'"
+      />
+    </div>
+    <div class="text-center">
+      <div class="text-sm font-bold text-white tracking-wide">Memuat Dashboard...</div>
+      <div class="text-[11px] text-emerald-200/80 mt-0.5">SDIT NURUSSIROJ</div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Terapkan identitas sekolah otomatis dari js/config.js
+    if (window.APP_CONFIG) {
+      const school = window.APP_CONFIG.schoolName || 'SDIT NURUSSIROJ';
+      document.title = `Login — ${school}`;
+      document.getElementById('loginSchoolName').textContent = school;
+      document.getElementById('loginSchoolDesc').textContent = `Sistem administrasi kelas ${school}.`;
+      if (window.APP_CONFIG.logoPath) {
+        document.getElementById('loginLogo').src = window.APP_CONFIG.logoPath;
+      }
+    }
+
+    // Jika sudah login, langsung arahkan ke dashboard
+    if (typeof getCurrentUser === 'function' && getCurrentUser()) {
+      window.location.replace('index.html');
+    }
+
+    // Tombol lihat / sembunyikan password
+    const passInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('togglePasswordBtn');
+    if (toggleBtn && passInput) {
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = passInput.type === 'password';
+        passInput.type = isHidden ? 'text' : 'password';
+        toggleBtn.textContent = isHidden ? 'Tutup' : 'Lihat';
+      });
+    }
+
+    // Proses Login dengan animasi shake (gagal) & logo spin (berhasil)
+    const loginForm = document.getElementById('loginForm');
+    const loginPanel = document.getElementById('loginPanel');
+    const errorBox = document.getElementById('loginError');
+    const loader = document.getElementById('loginLoader');
+    const submitBtn = document.getElementById('submitBtn');
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = passInput.value;
+
+      const res = loginUser(email, password);
+
+      if (res && (res.ok || res.success)) {
+        errorBox.classList.add('hidden');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Memproses...';
+        loader.classList.remove('hidden');
+
+        setTimeout(() => {
+          window.location.replace('index.html');
+        }, 700);
+      } else {
+        errorBox.textContent = (res && (res.message || res.error)) || 'Email atau password salah.';
+        errorBox.classList.remove('hidden');
+
+        // Picu ulang efek shake
+        loginPanel.classList.remove('animate-shake');
+        void loginPanel.offsetWidth;
+        loginPanel.classList.add('animate-shake');
+      }
+    });
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker
+          .register('./service-worker.js')
+          .then(() => console.log('PWA Service Worker aktif'))
+          .catch((err) => console.error('Gagal daftar Service Worker:', err));
+      });
+    }
+  </script>
+</body>
+</html>
